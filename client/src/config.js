@@ -4,4 +4,4 @@
 export const API_URL = '';
 
 //Demo Account
-export const DEMO_ACCOUNT = { enabled: false, email: 'demo@qlxm.local', password: 'demo1234' };
+export const DEMO_ACCOUNT = { enabled: false, email: '', password: '' };
