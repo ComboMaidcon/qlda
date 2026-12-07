@@ -1,0 +1,39 @@
+# Chạy cả database và máy chủ bằng một lệnh:  JWT_SECRET=<chuỗi ngẫu nhiên từ 32 ký tự> docker compose up
+# (hoặc đặt JWT_SECRET trong file .env cạnh file này). Mở http://localhost:3000.
+# Tạo chủ xưởng đầu tiên:
+#   docker compose exec server node src/utils/create-owner.js "Chủ xưởng" email@xuong.vn mat_khau_dai
+# Schema chỉ được nạp lần đầu, khi volume dbdata còn trống.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: matkhau
+      POSTGRES_DB: qlxm
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./server/src/models/qlxm_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d qlxm"]
+      interval: 3s
+      retries: 20
+
+  server:
+    image: node:22-alpine
+    working_dir: /app/server
+    command: sh -c "npm install --omit=dev && node src/server.js"
+    environment:
+      DATABASE_URL: postgres://postgres:matkhau@db:5432/qlxm
+      JWT_SECRET: ${JWT_SECRET:?Đặt JWT_SECRET, chuỗi ngẫu nhiên từ 32 ký tự}
+      PORT: 3000
+    volumes:
+      - .:/app
+      - server_modules:/app/server/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
+  server_modules:

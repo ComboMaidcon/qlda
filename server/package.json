@@ -1,0 +1,20 @@
+{
+  "name": "qlxm-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Máy chủ API cho QLXM: Express + PostgreSQL",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "start:prod": "node src/server.js",
+    "create-owner": "node --env-file=.env src/utils/create-owner.js",
+    "test": "node tests/run.js && node tests/client.js && node tests/security.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
