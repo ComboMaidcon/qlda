@@ -129,6 +129,18 @@ await fails(() => h.update(uAcct, 'payroll_items', { values: { bonus: 1 }, filte
 console.log('=== Truy vấn: nhúng, lọc, sắp xếp');
 const emb = await h.read(owner, 'production_logs', { select: '*, production_orders(code), zones(name)', order: [['zone_id', 'desc']] });
 eq(emb.rows.map(r => [r.production_orders.code, r.zones.name]), [['L1', 'May'], ['L1', 'Cắt']], 'nhúng 2 quan hệ + order desc');
+const supplier = await ins(uStore, 'suppliers', { name: 'Nhà cung cấp thử' });
+const accessory = await ins(uStore, 'accessories', { code: 'PL01', name: 'Chỉ', unit: 'cuộn' });
+await ins(uStore, 'accessory_moves', {
+  accessory_id: accessory.rows[0].id, kind: 'receipt', quantity: 5, move_date: '2026-12-10',
+  order_id: o.rows[0].id, supplier_id: supplier.rows[0].id,
+});
+const accessoryMoves = await h.read(owner, 'accessory_moves', {
+  select: '*, accessories(code, name, unit), production_orders(code), suppliers(name)',
+  filters: [['gte', 'move_date', '2026-12-01'], ['lte', 'move_date', '2026-12-14']],
+  order: [['move_date', 'desc'], ['id', 'desc']], offset: 0, limit: 1000,
+});
+eq(accessoryMoves.rows.map(r => [r.accessories.code, r.production_orders.code, r.suppliers.name]), [['PL01', 'L1', 'Nhà cung cấp thử']], 'lịch sử phụ liệu nhúng phụ liệu, lệnh và nhà cung cấp');
 eq((await h.read(owner, 'production_logs', { select: 'id, quantity', filters: [['in', 'id', [1, 2]]], order: [['id', 'asc']], limit: 1 })).rows, [{ id: 1, quantity: 12 }], 'chọn cột, in, limit');
 eq((await h.read(owner, 'production_logs', { filters: [['gte', 'log_date', '2027-01-05'], ['lt', 'log_date', '2027-01-06']] })).rows.length, 2, 'gte và lt theo ngày');
 eq((await h.read(owner, 'production_logs', { filters: [['not', 'employee_id', 'is', null]] })).rows.length, 1, 'not is null');
