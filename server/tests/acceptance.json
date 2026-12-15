@@ -1,0 +1,242 @@
+[
+ [
+  "F1",
+  "Chính xác nghiệp vụ",
+  "Lương tháng 11 của từng nhân viên khớp bảng tính độc lập từ sản lượng và chấm công thô",
+  "0 sai lệch",
+  "48 dòng, 0 sai lệch",
+  true
+ ],
+ [
+  "F2",
+  "Chính xác nghiệp vụ",
+  "Tồn kho từng loại vải (v_stock_balance) khớp số tính lại từ phiếu nhập, xuất, điều chỉnh, bỏ phiếu hủy",
+  "0 sai lệch",
+  "13 loại vải, 0 sai lệch",
+  true
+ ],
+ [
+  "F3",
+  "Chính xác nghiệp vụ",
+  "Không có loại vải nào tồn âm",
+  "0",
+  "0",
+  true
+ ],
+ [
+  "F4",
+  "Chính xác nghiệp vụ",
+  "Đơn giá lưu trên từng dòng sản lượng khu may bằng đơn giá hiệu lực tại ngày làm (mã V01 đổi giá 16/11)",
+  "0 dòng lệch",
+  "1776 dòng, 0 lệch",
+  true
+ ],
+ [
+  "F5",
+  "Chính xác nghiệp vụ",
+  "Trạng thái lệnh tính từ sản lượng (v_order_status) có đủ các trường hợp",
+  "có hoàn thành, đang làm, chờ",
+  "pending=3, in_progress=15, done=114",
+  true
+ ],
+ [
+  "D1",
+  "Dữ liệu không hợp lệ",
+  "Tổ trưởng khu may nhập sản lượng âm",
+  "bị từ chối",
+  "ERROR:  new row for relation \"production_logs\" violates check constraint \"production_logs_",
+  true
+ ],
+ [
+  "D2",
+  "Dữ liệu không hợp lệ",
+  "Sửa sản lượng của tháng lương đã chốt (11/2026)",
+  "bị từ chối",
+  "CONTEXT:  PL/pgSQL function trg_production_logs() line 10 at RAISE",
+  true
+ ],
+ [
+  "D3",
+  "Dữ liệu không hợp lệ",
+  "Phiếu xuất vải thiếu số lượng",
+  "bị từ chối",
+  "ERROR:  null value in column \"quantity\" of relation \"stock_issue_items\" violates not-null ",
+  true
+ ],
+ [
+  "D4",
+  "Dữ liệu không hợp lệ",
+  "Tạo 2 kỳ lương cùng tháng",
+  "bị từ chối",
+  "ERROR:  duplicate key value violates unique constraint \"payroll_periods_month_key\"",
+  true
+ ],
+ [
+  "D5",
+  "Dữ liệu không hợp lệ",
+  "Tạo tài khoản trùng email",
+  "bị từ chối",
+  "ERROR:  duplicate key value violates unique constraint \"credentials_email_key\"",
+  true
+ ],
+ [
+  "S1",
+  "Phân quyền",
+  "Tổ trưởng khu may chỉ thấy sản lượng khu mình",
+  "1776 dòng",
+  "1776 dòng (toàn bộ 2385)",
+  true
+ ],
+ [
+  "S2",
+  "Phân quyền",
+  "Tổ trưởng khu cắt đếm sản lượng khu khác",
+  "0",
+  "0",
+  true
+ ],
+ [
+  "S3",
+  "Phân quyền",
+  "Công nhân chỉ thấy sản lượng của chính mình",
+  "58 dòng",
+  "58 dòng",
+  true
+ ],
+ [
+  "S4",
+  "Phân quyền",
+  "Công nhân không xem được lương kỳ chưa chốt",
+  "0",
+  "0",
+  true
+ ],
+ [
+  "S5",
+  "Phân quyền",
+  "Tổ trưởng chỉ thấy phiếu lương của chính mình (kỳ đã chốt), không thấy của người khác",
+  "1 dòng",
+  "1 dòng",
+  true
+ ],
+ [
+  "S5b",
+  "Phân quyền",
+  "Tổ trưởng không xem được lương kỳ chưa chốt",
+  "0",
+  "0",
+  true
+ ],
+ [
+  "S6",
+  "Phân quyền",
+  "Kế toán xem được toàn bộ bảng lương",
+  "95",
+  "95",
+  true
+ ],
+ [
+  "S7",
+  "Dữ liệu không hợp lệ",
+  "Tổ trưởng lập phiếu nhập kho (trái quyền)",
+  "bị từ chối",
+  "ERROR:  new row violates row-level security policy for table \"stock_receipts\"",
+  true
+ ],
+ [
+  "S8",
+  "Phân quyền",
+  "Tổ trưởng khu may sửa sản lượng của khu cắt",
+  "0 dòng bị sửa",
+  "UPDATE 0",
+  true
+ ],
+ [
+  "S9",
+  "Dữ liệu không hợp lệ",
+  "Thủ kho sửa đơn giá",
+  "bị từ chối",
+  "ERROR:  new row violates row-level security policy for table \"piece_rates\"",
+  true
+ ],
+ [
+  "S10",
+  "Bảo mật",
+  "Mật khẩu lưu dạng băm bcrypt, không lưu rõ",
+  "toàn bộ bắt đầu bằng $2a$",
+  "$2a$ x10",
+  true
+ ],
+ [
+  "S11",
+  "Bảo mật",
+  "Không có mật khẩu mẫu dạng rõ trong bảng tài khoản",
+  "0",
+  "0",
+  true
+ ],
+ [
+  "P1",
+  "Hiệu năng",
+  "Danh sách lệnh sản xuất kèm trạng thái (5 lần đo, gồm cả mở kết nối)",
+  "< 5 giây",
+  "lớn nhất 0.05s",
+  true
+ ],
+ [
+  "P2",
+  "Hiệu năng",
+  "Tồn kho vải (5 lần đo, gồm cả mở kết nối)",
+  "< 5 giây",
+  "lớn nhất 0.04s",
+  true
+ ],
+ [
+  "P3",
+  "Hiệu năng",
+  "Bảng lương tháng 11 (5 lần đo, gồm cả mở kết nối)",
+  "< 5 giây",
+  "lớn nhất 0.03s",
+  true
+ ],
+ [
+  "P4",
+  "Hiệu năng",
+  "Báo cáo sản lượng theo khu và ngày (5 lần đo, gồm cả mở kết nối)",
+  "< 5 giây",
+  "lớn nhất 0.04s",
+  true
+ ],
+ [
+  "P5",
+  "Hiệu năng",
+  "Chấm công theo tháng (5 lần đo, gồm cả mở kết nối)",
+  "< 5 giây",
+  "lớn nhất 0.04s",
+  true
+ ],
+ [
+  "P6",
+  "Hiệu năng",
+  "20 phiên đồng thời cùng chạy truy vấn nặng",
+  "mỗi phiên < 5 giây",
+  "lớn nhất 0.37s, tổng 0.46s",
+  true
+ ],
+ [
+  "B1",
+  "Sao lưu và khôi phục",
+  "Sao lưu pg_dump rồi khôi phục sang CSDL mới: số dòng từng bảng khớp",
+  "0 bảng lệch",
+  "25 bảng, 0 lệch",
+  true
+ ],
+ [
+  "B2",
+  "Sao lưu và khôi phục",
+  "Sau khôi phục, tổng tồn kho và tổng lương bằng bản gốc",
+  "bằng nhau",
+  "bằng nhau",
+  true
+ ]
+]

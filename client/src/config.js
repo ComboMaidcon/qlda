@@ -3,5 +3,6 @@
 // và đặt CORS_ORIGIN tương ứng trong server/.env.
 export const API_URL = '';
 
-//Demo Account
+// Tài khoản thử (đăng nhập không cần máy chủ, dữ liệu mẫu trong bộ nhớ trình duyệt): ĐÃ TẮT.
+// Muốn bật lại để xem thử: enabled: true, email: 'demo@qlxm.local', password: 'demo1234'.
 export const DEMO_ACCOUNT = { enabled: false, email: '', password: '' };

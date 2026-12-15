@@ -9,7 +9,7 @@ const MAX_ROWS_PER_INSERT = 500;
 // Quan hệ nhiều-một mà giao diện được phép nhúng, ví dụ select('*, zones(name)')
 const EMBED_FK = {
   zones: 'zone_id', employees: 'employee_id', products: 'product_id', production_orders: 'order_id',
-  fabrics: 'fabric_id', accessories: 'accessory_id', suppliers: 'supplier_id', payroll_periods: 'period_id', bundles: 'bundle_id',
+  fabrics: 'fabric_id', suppliers: 'supplier_id', payroll_periods: 'period_id', bundles: 'bundle_id',
 };
 
 const quote = name => `"${name}"`;

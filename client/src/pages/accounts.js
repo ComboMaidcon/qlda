@@ -70,7 +70,7 @@ export default {
 
   forms: () => [{
     title: 'Tạo tài khoản đăng nhập',
-    hint: `Tạo qua Edge Function manage-user (xem README). Người dùng đăng nhập bằng email và mật khẩu này, nên đổi mật khẩu ở lần đầu. ${NAME_HINT}`,
+    hint: `Máy chủ lưu mật khẩu dạng băm. Người dùng đăng nhập bằng email và mật khẩu này, nên đổi mật khẩu ở lần đầu. ${NAME_HINT}`,
     fields: [
       { key: 'email', label: 'Email đăng nhập', type: 'email', required: true },
       { key: 'password', label: 'Mật khẩu tạm (tối thiểu 8 ký tự)', type: 'password', required: true },

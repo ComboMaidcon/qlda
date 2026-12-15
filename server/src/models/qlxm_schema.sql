@@ -957,13 +957,13 @@ create policy att_delete on attendance for delete to qlxm_api
 
 -- Lương: kế toán tạo kỳ, tính, nhập thưởng/phạt; chủ xưởng chốt kỳ; hai vai trò này xem; nhân viên chỉ xem dòng của mình ở kỳ đã chốt
 create policy pper_read on payroll_periods for select to qlxm_api using (
-  (select app_role()) in ('owner', 'accountant') or ((select app_role()) = 'worker' and status = 'closed'));
+  (select app_role()) in ('owner', 'accountant') or ((select app_role()) in ('worker', 'leader') and status = 'closed'));
 create policy pper_insert on payroll_periods for insert to qlxm_api with check ((select app_role()) = 'accountant');
 create policy pper_update on payroll_periods for update to qlxm_api
   using ((select app_role()) = 'owner') with check ((select app_role()) = 'owner');
 create policy pitem_read on payroll_items for select to qlxm_api using (
   (select app_role()) in ('owner', 'accountant')
-  or ((select app_role()) = 'worker' and employee_id = (select app_employee()) and period_is_closed(period_id)));
+  or ((select app_role()) in ('worker', 'leader') and employee_id = (select app_employee()) and period_is_closed(period_id)));
 create policy pitem_insert on payroll_items for insert to qlxm_api with check ((select app_role()) = 'accountant');
 create policy pitem_update on payroll_items for update to qlxm_api
   using ((select app_role()) = 'accountant') with check ((select app_role()) = 'accountant');

@@ -38,8 +38,8 @@ export const NAV = {
                 'fabricUsage', 'orders', 'reports'],
   accountant: ['payroll', 'orders', 'logs', 'attendance', 'timesheet', 'stock', 'fabricUsage', 'accessories',
                'accessoryMoves', 'employees', 'products', 'rates', 'reports'],
-  leader: ['logs', 'scan', 'bundles', 'attendance', 'timesheet', 'orders', 'employees', 'products', 'reports'],
-  worker: ['myPay'],
+  leader: ['logs', 'scan', 'bundles', 'attendance', 'timesheet', 'orders', 'employees', 'products', 'reports', 'myPay'],
+  worker: ['myPay', 'orders', 'products', 'logs', 'attendance'],
 };
 
 // Nhóm hiển thị trong thanh bên. Chỉ hiện mục mà vai trò có trong NAV; nhóm không còn mục nào thì ẩn.

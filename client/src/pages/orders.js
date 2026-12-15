@@ -14,7 +14,7 @@ export default {
   filters: [{ label: 'Trạng thái', get: o => ORDER_STATUS[o.status] }],
 
   async load() {
-    const seeLogs = state.role !== 'storekeeper';   // thủ kho không có quyền xem sản lượng
+    const seeLogs = !['storekeeper', 'worker'].includes(state.role);   // thủ kho không xem sản lượng; công nhân chỉ thấy dòng của mình nên không tính được tiến độ
     const [orders, statuses, logs] = await Promise.all([
       db.from('production_orders').select('*, products(code, name)').order('due_date'),
       db.from('v_order_status').select('order_id, status'),
@@ -52,7 +52,10 @@ export default {
       ['Trạng thái', o => `<span class="status-${o.status}">${ORDER_STATUS[o.status]}</span>`, o => ORDER_STATUS[o.status]],
       ['Ghi chú', o => esc(o.note)],
     ];
-    return { columns, rows, error: orders.error?.message };
+    // Công nhân chỉ thấy sản lượng của mình nên trạng thái và cảnh báo trễ tính ra sẽ sai: ẩn đi.
+    const own = state.role === 'worker';
+    return { columns: own ? columns.filter(c => !['Cảnh báo', 'Trạng thái'].includes(c[0])) : columns, rows,
+      filters: own ? [] : undefined, error: orders.error?.message };
   },
 
   rowActions: row => (canEdit()

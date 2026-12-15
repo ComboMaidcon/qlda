@@ -51,13 +51,14 @@ export const RULES = {
     insert: { manager: ALL, leader: zone }, update: { manager: ALL, leader: zone }, delete: { manager: ALL, leader: zone },
   },
   payroll_periods: {
-    read: { ...roles('owner', 'accountant'), worker: () => ({ sql: "t.status = 'closed'", params: [] }) },
+    read: { ...roles('owner', 'accountant'), worker: () => ({ sql: "t.status = 'closed'", params: [] }), leader: () => ({ sql: "t.status = 'closed'", params: [] }) },
     insert: roles('accountant'), update: roles('owner'),
   },
   payroll_items: {
     read: {
       ...roles('owner', 'accountant'),
       worker: u => (u.employeeId == null ? null : { sql: 't.employee_id = ? and period_is_closed(t.period_id)', params: [u.employeeId] }),
+      leader: u => (u.employeeId == null ? null : { sql: 't.employee_id = ? and period_is_closed(t.period_id)', params: [u.employeeId] }),
     },
     insert: roles('accountant'), update: roles('accountant'),
   },
